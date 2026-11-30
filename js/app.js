@@ -31,6 +31,7 @@
   $("#txt-menos").onclick = () => { pref.escala = Math.max(0.8, +(pref.escala - 0.1).toFixed(1)); aplicarPref(); avisar("Texto diminuído"); };
   $("#contraste").onclick = () => { pref.contraste = !pref.contraste; aplicarPref(); };
   $("#movimento").onclick = () => { pref.mov = !pref.mov; aplicarPref(); };
+  $(".pular").onclick = (ev) => { ev.preventDefault(); main.focus(); main.scrollIntoView(); };
   $(".menu-btn").onclick = (e) => { const n = $("#nav-principal"); const ab = n.classList.toggle("aberto"); e.target.setAttribute("aria-expanded", ab); };
   document.querySelectorAll(".verif").forEach((s) => (s.textContent = SL.VERIFICADO_EM));
 
