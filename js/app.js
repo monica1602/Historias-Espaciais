@@ -13,6 +13,7 @@
   const CHAVE = "spacelegacy-progresso";
   const prog = Object.assign({ vistos: [], historias: [], quiz: null, linha: false, assoc: false, nome: "" }, ler(CHAVE));
   const salvar = () => gravar(CHAVE, prog);
+  window.addEventListener("storage", (ev) => { if (ev.key === CHAVE) Object.assign(prog, ler(CHAVE)); });
   const marcar = (lista, id) => { if (!prog[lista].includes(id)) { prog[lista].push(id); salvar(); } };
   const avisar = (t) => { const a = $("#aviso"); a.textContent = ""; setTimeout(() => (a.textContent = t), 50); };
 
