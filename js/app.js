@@ -157,7 +157,7 @@
     const esquerda = parseFloat(p.style.left) > 60;
     const pop = document.createElement("div");
     pop.className = "popup"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", e.nome);
-    pop.style.top = `min(calc(${p.style.top} + 14px), calc(100% - 190px))`;
+    pop.style.top = `max(4px, min(calc(${p.style.top} + 14px), calc(100% - 190px)))`;
     pop.style[esquerda ? "right" : "left"] = esquerda ? `calc(${100 - parseFloat(p.style.left)}% + 14px)` : `calc(${p.style.left} + 14px)`;
     pop.innerHTML = `<button class="fechar" aria-label="Fechar">×</button><h3>${esc(e.nome)}</h3>${selo(e.status)}
       <p class="nota">${esc(e.local.nome)} · ${fmtCoord(e.local)}<br>${SL.PRECISAO[e.local.precisao]}</p>
