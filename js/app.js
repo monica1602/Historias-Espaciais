@@ -8,21 +8,23 @@
   const DESTINOS = { lua: "Lua", marte: "Marte", espaco: "Espaço profundo" };
 
   /* ---------- progresso salvo no navegador ---------- */
+  const ler = (k) => { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch (_) { return {}; } };
+  const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) { /* armazenamento bloqueado */ } };
   const CHAVE = "spacelegacy-progresso";
-  const prog = Object.assign({ vistos: [], historias: [], quiz: null, linha: false, assoc: false, nome: "" }, JSON.parse(localStorage.getItem(CHAVE) || "{}"));
-  const salvar = () => localStorage.setItem(CHAVE, JSON.stringify(prog));
+  const prog = Object.assign({ vistos: [], historias: [], quiz: null, linha: false, assoc: false, nome: "" }, ler(CHAVE));
+  const salvar = () => gravar(CHAVE, prog);
   const marcar = (lista, id) => { if (!prog[lista].includes(id)) { prog[lista].push(id); salvar(); } };
   const avisar = (t) => { const a = $("#aviso"); a.textContent = ""; setTimeout(() => (a.textContent = t), 50); };
 
   /* ---------- acessibilidade ---------- */
-  const pref = Object.assign({ escala: 1, contraste: false, mov: false }, JSON.parse(localStorage.getItem("spacelegacy-pref") || "{}"));
+  const pref = Object.assign({ escala: 1, contraste: false, mov: false }, ler("spacelegacy-pref"));
   function aplicarPref() {
     document.documentElement.style.setProperty("--escala", pref.escala);
     document.body.classList.toggle("contraste", pref.contraste);
     document.body.classList.toggle("sem-mov", pref.mov);
     $("#contraste").setAttribute("aria-pressed", pref.contraste);
     $("#movimento").setAttribute("aria-pressed", pref.mov);
-    localStorage.setItem("spacelegacy-pref", JSON.stringify(pref));
+    gravar("spacelegacy-pref", pref);
   }
   $("#txt-mais").onclick = () => { pref.escala = Math.min(1.5, +(pref.escala + 0.1).toFixed(1)); aplicarPref(); avisar("Texto aumentado"); };
   $("#txt-menos").onclick = () => { pref.escala = Math.max(0.8, +(pref.escala - 0.1).toFixed(1)); aplicarPref(); avisar("Texto diminuído"); };
