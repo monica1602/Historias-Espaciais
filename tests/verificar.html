@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Verificação dos dados — Space Legacy</title>
+<style>body{font-family:system-ui;background:#111;color:#eee;padding:1rem}.ok{color:#5fd38d}.erro{color:#ff7a7a}</style></head>
+<body><h1>Verificação dos dados</h1><ul id="r"></ul>
+<script src="../js/dados.js"></script><script src="../js/historias.js"></script><script src="../js/desafios.js"></script>
+<script>
+const erros = [], r = document.getElementById("r");
+const ids = SL.EQUIPAMENTOS.map((e) => e.id);
+const checar = (cond, msg) => { if (!cond) erros.push(msg); };
+checar(new Set(ids).size === ids.length, "IDs repetidos");
+checar(SL.EQUIPAMENTOS.length >= 6, "MVP exige pelo menos 6 equipamentos");
+checar(SL.HISTORIAS.length >= 3, "MVP exige pelo menos 3 histórias");
+const imgs = [];
+for (const e of SL.EQUIPAMENTOS) {
+  for (const k of ["nome", "tipo", "destino", "missao", "lancamento", "duracao", "objetivo"]) checar(e[k], `${e.id}: falta ${k}`);
+  checar(SL.STATUS[e.status], `${e.id}: status inválido`);
+  checar(SL.PRECISAO[e.local.precisao], `${e.id}: precisão inválida`);
+  checar(["lua", "marte", "espaco"].includes(e.destino), `${e.id}: destino inválido`);
+  if (e.destino === "espaco") checar(e.local.precisao === "trajetoria", `${e.id}: sonda deveria estar em trajetória`);
+  else checar(Math.abs(e.local.lat) <= 90 && Math.abs(e.local.lon) <= 180, `${e.id}: coordenada fora do intervalo`);
+  checar(e.instrumentos.length && e.descobertas.length && e.curiosidades.length, `${e.id}: listas vazias`);
+  checar(e.fontes.length && e.fontes.every((f) => f.u.startsWith("https://")), `${e.id}: fontes ausentes ou sem https`);
+  checar(e.relacoes.every((x) => ids.includes(x)), `${e.id}: relação inexistente`);
+  checar(e.img.alt && e.img.credito && e.img.nasaId, `${e.id}: imagem sem alt/crédito/ID`);
+  imgs.push("../img/" + e.img.arq);
+}
+for (const h of SL.HISTORIAS) {
+  checar(ids.includes(h.equipamento), `${h.id}: equipamento inexistente`);
+  for (const c of ["introducao", "apresentacao", "contexto", "objetivo", "desafios", "descobertas", "encerramento", "legado"]) {
+    const cap = h.capitulos[c]; checar(cap && cap.drama && cap.fatos.length && cap.mais, `${h.id}: capítulo ${c} incompleto`);
+  }
+  checar(h.atividade.every((q) => q.c < q.o.length), `${h.id}: resposta fora das opções`);
+}
+checar(SL.QUIZ.every((q) => q.c < q.o.length && (!q.eq || ids.includes(q.eq))), "Quiz com resposta ou ficha inválida");
+checar(SL.LINHA_TEMPO.every((x, i, a) => !i || a[i - 1].ano <= x.ano), "Linha do tempo fora de ordem");
+Promise.all([...imgs, "../img/mapa-lua.jpg", "../img/mapa-marte.jpg"].map((u) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(); i.onerror = () => { erros.push("Imagem não carrega: " + u); ok(); }; i.src = u; }))).then(() => {
+  r.innerHTML = erros.length ? erros.map((e) => `<li class="erro">${e}</li>`).join("") : `<li class="ok">Tudo certo: ${ids.length} equipamentos, ${SL.HISTORIAS.length} histórias, ${SL.QUIZ.length} perguntas.</li>`;
+  document.body.dataset.resultado = erros.length ? "falhou" : "ok";
+});
+</script></body></html>
