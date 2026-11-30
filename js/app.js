@@ -263,7 +263,7 @@
     const passo = Math.min(s.passo, ordem.length);
     main.innerHTML = `<p class="trilha"><a href="#/historias">Histórias</a> › ${esc(h.titulo)}</p>
       <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap"><img src="img/${e.img.arq}" alt="" width="90" style="border-radius:10px;aspect-ratio:1;object-fit:cover"><div><h1 style="margin:0">${esc(h.titulo)}</h1>${selo(e.status)}</div></div>
-      <p>Versão: <span class="faixa" role="group" aria-label="Faixa etária"><button data-f="7-10" aria-pressed="${s.faixa === "7-10"}">7 a 10 anos</button><button data-f="11-15" aria-pressed="${s.faixa === "11-15"}">11 a 15 anos</button></span></p>
+      ${chave ? `<p>Versão: <span class="faixa" role="group" aria-label="Faixa etária"><button data-f="7-10" aria-pressed="${s.faixa === "7-10"}">7 a 10 anos</button><button data-f="11-15" aria-pressed="${s.faixa === "11-15"}">11 a 15 anos</button></span></p>` : ""}
       <div class="progresso" role="progressbar" aria-label="Progresso da história" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${passo}"><span style="width:${(passo / total) * 100}%"></span></div>
       ${corpo}
       <div class="acoes nao-imprimir">
