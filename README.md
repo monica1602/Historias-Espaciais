@@ -6,6 +6,8 @@ Site educativo criado para o desafio **"Abandonados, mas Não Esquecidos"** do N
 
 Funciona direto no navegador, no computador ou no celular, sem login e sem instalar nada.
 
+**Apresentação:** slides explicando o site, em [PowerPoint](apresentacao/Space_Legacy_Apresentacao.pptx) e em [PDF](apresentacao/Space_Legacy_Apresentacao.pdf).
+
 ## O que tem no site
 
 - **Explorar:** mapas da Lua e de Marte com 16 pontos clicáveis e um esquema do espaço profundo com 5 sondas. Cada ficha traz situação atual, precisão da localização, foto da NASA e fontes oficiais.
